@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Placement Test Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script type="text/javascript" src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="SB-Mid-client-XXXXX"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" id="nav-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>EduTOEFL</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Beranda</a>
+                <a href="#informasi" class="nav-link">Informasi</a>
+                <a href="#alur" class="nav-link">Alur Tes</a>
+            </div>
+            <div class="nav-actions" id="nav-actions-guest">
+                <button class="btn btn-text" id="btn-nav-login">Login</button>
+                <button class="btn btn-primary" id="btn-nav-register">Create Account</button>
+            </div>
+            <div class="nav-actions d-none" id="nav-actions-user">
+                <span class="user-greeting">Halo, User!</span>
+                <button class="btn btn-outline" id="btn-nav-logout">Logout</button>
+            </div>
+            <button class="hamburger" id="hamburger-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main id="app-container">
+        
+        <section id="section-home" class="page-section active">
+            <div class="hero">
+                <div class="hero-card card">
+                    <div class="badge">Placement Test</div>
+                    <h1 class="hero-title">TOEFL Placement Test</h1>
+                    <p class="hero-subtitle">Mulai tes, lihat level kemampuanmu, dan lanjutkan ke rekomendasi belajar yang dirancang khusus untukmu.</p>
+                    <div class="hero-cta">
+                        <button class="btn btn-primary btn-lg" id="btn-hero-start">Mulai Tes Sekarang</button>
+                        <button class="btn btn-outline btn-lg" id="btn-hero-flow">Lihat Alur Tes</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-container">
+                    <button class="info-item btn-info-trigger" data-info="duration">
+                        <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+                        <div class="info-text">
+                            <strong>45–60 Menit</strong>
+                            <span>Durasi pengerjaan</span>
+                        </div>
+                    </button>
+                    <button class="info-item btn-info-trigger" data-info="sections">
+                        <div class="info-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="info-text">
+                            <strong>3 Bagian</strong>
+                            <span>Reading, Listening, Structure</span>
+                        </div>
+                    </button>
+                    <button class="info-item btn-info-trigger" data-info="results">
+                        <div class="info-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="info-text">
+                            <strong>Hasil Langsung</strong>
+                            <span>Skor & rekomendasi instan</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pricing-section">
+                <div class="pricing-card premium-glow landscape-layout">
+                    <div class="pricing-content">
+                        <div class="pricing-badge"><i class="fa-solid fa-fire"></i> Promo Terbatas</div>
+                        <h3 class="pricing-title">Paket Placement Test Premium</h3>
+                        <p class="pricing-desc">Akses penuh ke semua fitur evaluasi dan sertifikat digital Ikram Academy.</p>
+                        
+                        <div class="price-box">
+                            <span class="price-strike">Rp 300.000</span>
+                            <span class="price-real">Rp 150.000</span>
+                        </div>
+                        
+                        <ul class="pricing-benefits">
+                            <li><i class="fa-solid fa-circle-check"></i> 1x Simulasi TOEFL Full-Test</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Hasil dan pembahasan keluar seketika</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Analisis performa & rekomendasi belajar</li>
+                            <li><i class="fa-solid fa-circle-check"></i> E-Certificate resmi Ikram Academy</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Masa aktif akses hingga 30 Hari</li>
+                        </ul>
+                        
+                        <button class="btn btn-primary btn-lg" id="btn-pricing-buy" style="width: fit-content;">Daftar & Ambil Promo Sekarang</button>
+                        <p class="pricing-note"><i class="fa-solid fa-shield-check"></i> Pembayaran aman terintegrasi Midtrans</p>
+                    </div>
+                    
+                    <div class="pricing-image">
+                        <img src="assets/aset.png" alt="Promo Premium Test">
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <div class="section-header text-center">
+                    <span class="badge badge-success">Keunggulan Kami</span>
+                    <h2 class="section-title" style="margin-bottom: 1rem;">Kenapa Memilih Ikram Academy?</h2>
+                    <p class="section-subtitle">Kami memberikan lebih dari sekadar skor. Dapatkan pengalaman tes terbaik dengan fasilitas premium yang dirancang khusus untuk Anda.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-laptop-file"></i></div>
+                        <h3>Sistem CBT Real-Test</h3>
+                        <p>Interface ujian dirancang 99% mirip dengan tes TOEFL ITP resmi untuk membiasakan Anda dengan suasana ujian dan manajemen waktu yang sesungguhnya.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                        <h3>Analisis Skor Mendalam</h3>
+                        <p>Tidak hanya menerima angka akhir, Anda akan mendapatkan rincian per section untuk mengidentifikasi kelemahan spesifik di area Reading, Listening, atau Structure.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-file-certificate"></i></div>
+                        <h3>Sertifikat Digital Valid</h3>
+                        <p>Dapatkan e-certificate instan ber-barcode yang dapat diverifikasi secara online, cocok untuk dilampirkan pada pendaftaran akademik atau melamar pekerjaan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-section" id="flow-section">
+                <h2 class="section-title">Alur Pelaksanaan Tes</h2>
+                <div class="stepper">
+                    <div class="step active">
+                        <div class="step-icon"><i class="fa-regular fa-user"></i></div>
+                        <div class="step-text">Daftar / Login</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <div class="step-text">Pilih Tes</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+                        <div class="step-text">Instruksi</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                        <div class="step-text">Kerjakan Tes</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+                        <div class="step-text">Hasil & Rekomendasi</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-alur" class="page-section">
+            <div class="alur-container">
+                <h2 class="section-title">Panduan Lengkap Alur Tes</h2>
+                <p class="alur-subtitle">Ikuti tahapan interaktif berikut agar persiapan dan pelaksanaan TOEFL Placement Test Anda berjalan dengan lancar dan optimal.</p>
+                
+                <div class="alur-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-regular fa-user"></i></div>
+                        <div class="timeline-content">
+                            <h3>1. Daftar atau Login Akun</h3>
+                            <p>Langkah pertama, pastikan Anda memiliki akun di EduTOEFL. Jika belum, silakan registrasi terlebih dahulu. Akun ini berfungsi untuk menyimpan semua histori dan perkembangan nilai tes Anda.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <div class="timeline-content">
+                            <h3>2. Masuk ke Dashboard & Pilih Tes</h3>
+                            <p>Setelah login, Anda akan diarahkan ke Dashboard utama. Temukan kartu "TOEFL Placement Test" dan klik tombol "Mulai Tes".</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+                        <div class="timeline-content">
+                            <h3>3. Baca Instruksi dengan Seksama</h3>
+                            <p>Sebelum waktu berjalan, Anda akan dihadapkan pada laman instruksi. Siapkan koneksi internet yang stabil, aktifkan mode layar penuh, dan sangat disarankan memakai headset untuk sesi Listening.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                        <div class="timeline-content">
+                            <h3>4. Mulai Pengerjaan Tes (60 Menit)</h3>
+                            <p>Tes dibagi menjadi 3 section (Reading, Listening, Structure). Waktu akan terus berjalan (Timer) di sudut kanan atas. Anda bebas menavigasi pertanyaan sebelum melakukan Submit akhir.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+                        <div class="timeline-content">
+                            <h3>5. Dapatkan Hasil & Rekomendasi</h3>
+                            <p>Segera setelah tes dikumpulkan, sistem kami akan mengakumulasikan skor akhir Anda. Anda juga akan mendapatkan rekomendasi level belajar yang paling tepat untuk dilanjutkan di Ikram Academy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-informasi" class="page-section">
+            <div class="info-page-container">
+                <h2 class="section-title">Ikram Academy TOEFL</h2>
+                <p class="info-subtitle">Pusat persiapan TOEFL terbaik untuk mencapai target skor Anda.</p>
+                <div class="info-content-grid">
+                    <div class="info-card">
+                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=600&q=80" alt="TOEFL Learning" class="info-img">
+                        <h3>Program Intensif</h3>
+                        <p>Tingkatkan skor TOEFL Anda dengan metode pembelajaran terstruktur dan materi terkini.</p>
+                    </div>
+                    <div class="info-card">
+                        <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=600&q=80" alt="Mentorship" class="info-img">
+                        <h3>Mentoring Eksklusif</h3>
+                        <p>Dapatkan bimbingan langsung dari tutor berpengalaman untuk membahas kelemahan Anda.</p>
+                    </div>
+                    <div class="info-card">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Simulasi" class="info-img">
+                        <h3>Simulasi Real-Test</h3>
+                        <p>Latihan menggunakan sistem CBT yang sangat mirip dengan ujian TOEFL resmi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-login" class="page-section center-layout">
+            <div class="auth-card card">
+                <h2 class="auth-title">Welcome Back</h2>
+                <p class="auth-subtitle">Silakan login untuk melanjutkan tes</p>
+                <form id="form-login">
+                    <div class="form-alert d-none" id="alert-login"></div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input type="email" id="login-email" placeholder="Masukkan email">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="login-password" placeholder="Masukkan password">
+                            <button type="button" class="toggle-password"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+                <div class="auth-links">
+                    <button class="btn-link" id="link-to-forgot">Lupa password? Reset di sini</button>
+                    <span class="divider"></span>
+                    <button class="btn-link" id="link-to-register">Belum punya akun? Daftar di sini</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-register" class="page-section center-layout">
+            <div class="auth-card card">
+                <h2 class="auth-title">Create Account</h2>
+                <p class="auth-subtitle">Daftar untuk memulai tes TOEFL Anda</p>
+                <form id="form-register">
+                    <div class="form-alert d-none" id="alert-register"></div>
+                    <div class="input-group">
+                        <label>Nama Lengkap</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user input-icon"></i>
+                            <input type="text" id="reg-name" placeholder="Nama lengkap">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input type="email" id="reg-email" placeholder="Email aktif">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="reg-password" placeholder="Buat password">
+                            <button type="button" class="toggle-password"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Konfirmasi Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-shield-check input-icon"></i>
+                            <input type="password" id="reg-confirm" placeholder="Ulangi password">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Daftar Sekarang</button>
+                </form>
+                <div class="auth-links">
+                    <button class="btn-link" id="link-reg-to-login">Sudah punya akun? Login di sini</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-forgot" class="page-section center-layout">
+            <div class="auth-card card">
+                <h2 class="auth-title">Reset Password</h2>
+                <p class="auth-subtitle">Masukkan email Anda untuk menerima link reset password</p>
+                <form id="form-forgot">
+                    <div class="form-alert d-none" id="alert-forgot"></div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input type="email" id="forgot-email" placeholder="Email terdaftar">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Kirim Link Reset</button>
+                </form>
+                <div class="auth-links">
+                    <button class="btn-link" id="link-forgot-to-login">Kembali ke halaman Login</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-dashboard" class="page-section">
+            <div class="dashboard-container">
+                <div class="dash-header">
+                    <h2>Dashboard Peserta</h2>
+                    <p>Selamat datang kembali! Anda siap untuk meningkatkan kemampuan bahasa Inggris Anda.</p>
+                </div>
+                <div class="dash-grid">
+                    <div class="card dash-main-card">
+                        <h3>TOEFL Placement Test</h3>
+                        <p>Tes komprehensif mencakup Reading, Listening, dan Structure.</p>
+                        <div class="dash-actions">
+                            <button class="btn btn-primary" id="btn-dash-start">Mulai Tes</button>
+                        </div>
+                    </div>
+                    <div class="card dash-status-card">
+                        <div class="status-icon" id="dash-status-icon"><i class="fa-solid fa-clipboard-question"></i></div>
+                        <div class="status-info">
+                            <span class="status-label">Nilai TOEFL Terakhir</span>
+                            <strong id="dash-status-text">Belum ada tes</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-instructions" class="page-section center-layout">
+            <div class="instruction-card card">
+                <h2 class="instruction-title">Instruksi Tes</h2>
+                <ul class="instruction-list">
+                    <li><i class="fa-solid fa-wifi"></i> Pastikan koneksi internet stabil.</li>
+                    <li><i class="fa-solid fa-expand"></i> Tes akan berjalan dalam mode layar penuh (direkomendasikan).</li>
+                    <li><i class="fa-solid fa-ban"></i> Jangan menutup browser atau menekan tombol refresh.</li>
+                    <li><i class="fa-solid fa-headphones"></i> Gunakan headset untuk kualitas audio terbaik pada sesi Listening.</li>
+                </ul>
+                <div class="instruction-actions">
+                    <button class="btn btn-outline" id="btn-inst-back">Kembali</button>
+                    <button class="btn btn-primary" id="btn-inst-start">Mulai Sekarang</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-test" class="page-section">
+            <div class="test-container card">
+                <div class="test-header">
+                    <div class="test-progress-bar">
+                        <div class="progress-fill" id="test-progress-fill"></div>
+                    </div>
+                    <div class="test-meta">
+                        <span id="test-section-name" class="badge">Reading Section</span>
+                        <span id="test-timer"><i class="fa-regular fa-clock"></i> 60:00</span>
+                    </div>
+                </div>
+
+                <div class="test-content" id="test-content-area">
+                    <div class="question-block">
+                        <p class="passage">The quick brown fox jumps over the lazy dog. This sentence contains every letter of the alphabet and is often used to test typewriters and computer keyboards.</p>
+                        <p class="question-text">1. What is the primary purpose of the sentence mentioned in the passage?</p>
+                        <div class="options">
+                            <label class="option-label"><input type="radio" name="q1"> <span>To describe an animal behavior</span></label>
+                            <label class="option-label"><input type="radio" name="q1"> <span>To test typing equipment</span></label>
+                            <label class="option-label"><input type="radio" name="q1"> <span>To teach children the alphabet</span></label>
+                            <label class="option-label"><input type="radio" name="q1"> <span>To provide a grammar example</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="test-footer">
+                    <button class="btn btn-outline" id="btn-test-prev" disabled>Previous</button>
+                    <button class="btn btn-primary" id="btn-test-next">Next Section</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-results" class="page-section">
+            <div class="results-container card">
+                <div class="results-header">
+                    <h2>Hasil Tes Anda</h2>
+                    <div class="score-circle">
+                        <span class="score-number">520</span>
+                        <span class="score-label">Total Score</span>
+                    </div>
+                </div>
+                
+                <div class="results-breakdown">
+                    <div class="breakdown-item">
+                        <span>Reading</span>
+                        <strong>54</strong>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Listening</span>
+                        <strong>50</strong>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Structure</span>
+                        <strong>52</strong>
+                    </div>
+                </div>
+
+                <div class="results-recommendation">
+                    <span class="badge badge-success">Intermediate Level</span>
+                    <p><strong>Sudah cukup baik.</strong> Anda memiliki pemahaman dasar yang kuat. Fokus pada latihan Structure kompleks dan tingkatkan kecepatan Reading Anda.</p>
+                </div>
+
+                <div class="results-actions" style="flex-wrap: wrap;">
+                    <button class="btn btn-outline">Lihat Detail</button>
+                    <button class="btn btn-outline" id="btn-result-retake">Ulang Tes</button>
+                    <button class="btn btn-outline" id="btn-result-download">
+                        <i class="fa-solid fa-download" style="margin-right: 8px;"></i> Unduh Sertifikat
+                    </button>
+                    <button class="btn btn-primary" id="btn-result-home">Kembali ke Beranda</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-copy">&copy; 2026 EduTOEFL Platform. All rights reserved.</div>
+            <div class="footer-links">
+                <a href="#">Bantuan</a>
+                <a href="#">Kontak</a>
+                <a href="#">Privasi</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="modal-submit">
+        <div class="modal-card">
+            <div class="modal-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+            <h3>Selesai Tes?</h3>
+            <p>Anda yakin ingin mengumpulkan jawaban sekarang? Anda tidak bisa kembali ke halaman tes setelah ini.</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="btn-modal-cancel">Batal</button>
+                <button class="btn btn-primary" id="btn-modal-confirm">Ya, Kumpulkan</button>
+            </div>
+            <button class="modal-close" id="btn-modal-close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="modal-info-detail">
+        <div class="modal-card info-detail-card">
+            <div class="info-detail-image-wrapper">
+                <img id="info-modal-img" src="" alt="Ilustrasi Info">
+                <div class="info-modal-icon-float" id="info-modal-icon"><i class="fa-solid fa-circle-info"></i></div>
+            </div>
+            <div class="info-detail-content">
+                <h3 id="info-modal-title">Judul Informasi</h3>
+                <p id="info-modal-desc">Deskripsi detail informasi akan ditampilkan di sini dengan rapi dan terstruktur.</p>
+                <div class="info-detail-actions">
+                    <button class="btn btn-primary btn-block" id="btn-info-modal-close">Mengerti</button>
+                </div>
+            </div>
+            <button class="modal-close" id="btn-info-modal-x"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="modal-checkout">
+        <div class="modal-card checkout-card">
+            <div class="checkout-header">
+                <div class="modal-icon" style="color: var(--c-primary);"><i class="fa-solid fa-cart-shopping"></i></div>
+                <h3>Premium Placement Test</h3>
+                <p>Buka akses penuh ke tes TOEFL dengan sertifikat dan analisis mendalam.</p>
+            </div>
+            
+            <div class="checkout-details">
+                <div class="detail-row">
+                    <span>Paket Tes TOEFL Placement</span>
+                    <strong>Rp 150.000</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Biaya Layanan</span>
+                    <strong>Rp 2.500</strong>
+                </div>
+                <div class="detail-divider"></div>
+                <div class="detail-row total-row">
+                    <span>Total Pembayaran</span>
+                    <strong>Rp 152.500</strong>
+                </div>
+            </div>
+
+            <div class="modal-actions checkout-actions">
+                <button class="btn btn-outline btn-block" id="btn-checkout-cancel">Batal</button>
+                <button class="btn btn-primary btn-block" id="btn-checkout-pay">
+                    <i class="fa-solid fa-shield-halved"></i> Bayar Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="modal-image">
+        <div class="modal-card" style="padding: 2rem; max-width: 600px;">
+            <img id="modal-image-src" src="https://placehold.co/600x400/FF5366/FFF?text=Ilustrasi+Langkah" alt="Ilustrasi Alur" style="width: 100%; border-radius: var(--radius-md); margin-bottom: 1rem; box-shadow: var(--shadow-sm);">
+            <h3 id="modal-image-title" style="margin-bottom: 0.5rem;">Judul Langkah</h3>
+            <p id="modal-image-desc" style="color: var(--c-text-muted); font-size: 0.9rem; margin-bottom: 0;">Deskripsi akan muncul di sini.</p>
+            <button class="modal-close" id="btn-modal-image-close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </div>
+    
+    <div id="toast-notification" class="toast-notification">
+        <div class="toast-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="toast-content">
+            <h4 id="toast-title">Berhasil</h4>
+            <p id="toast-message">Pesan notifikasi.</p>
+        </div>
+        <button class="toast-close" id="btn-toast-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
